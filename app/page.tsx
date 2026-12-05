@@ -13,11 +13,17 @@ const creativeWork = [
   { title: 'Community & Culture', roles: 'Community development, cultural awareness training, family support and company leadership', image: 'culture-pottery', mark: '✦', href: '#community' },
 ];
 
+// Native widths of the largest shipped files (descriptors must match for correct selection).
+const full: Record<string, { m?: number; d?: number }> = { community: { m: 820 }, performance: { m: 941, d: 1920 } };
+
 function Artwork({ section, priority = false }: { section: string; priority?: boolean }) {
   return (
     <picture className="section-art">
-      <source media="(max-width: 700px)" srcSet={`/images/${section}/${section}-mobile.webp`} />
       {/* The native picture selects a single art-directed source before its request. */}
+      <source media="(max-width: 700px)" sizes="100vw"
+        srcSet={[480, 780].map((w) => `/images/${section}/${section}-mobile-${w}.webp ${w}w`).join(', ') + `, /images/${section}/${section}-mobile.webp ${full[section]?.m ?? 941}w`} />
+      <source sizes="100vw"
+        srcSet={`/images/${section}/${section}-desktop-1280.webp 1280w, /images/${section}/${section}-desktop.webp ${full[section]?.d ?? 1672}w`} />
       <img src={`/images/${section}/${section}-desktop.webp`} alt=""
         loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined}
         decoding={priority ? 'auto' : 'async'} />

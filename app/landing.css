@@ -210,10 +210,7 @@ body { overflow-wrap: break-word; }
 .footer-bottom { display: flex; flex-wrap: wrap; align-items: center; column-gap: clamp(14px, 3vw, 35px); border-top: 1px solid #956860; padding-block: 8px; color: #f3d9ca; font-size: .74rem; }
 .footer-bottom a:last-child { margin-left: auto; gap: 6px; }
 
-@supports (animation-timeline: view()) {
-  .editorial-section > .shell { animation: editorial-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 22%; }
-  @keyframes editorial-rise { from { opacity: .83; transform: translateY(9px); } to { opacity: 1; transform: none; } }
-}
+
 @media (max-width: 950px) {
   .masthead-inner { min-height: 62px; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; }
   .menu-toggle { display: grid; grid-area: 1 / 2; place-items: center; width: 46px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; background: var(--burgundy); color: #fffaf3; cursor: pointer; }
@@ -294,7 +291,7 @@ body { overflow-wrap: break-word; }
   .footer-links { gap: 0 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .editorial-section > .shell, .gallery-grid, .gallery-dialog[open], .main-nav.is-open { animation: none; }
+  .gallery-grid, .gallery-dialog[open], .main-nav.is-open { animation: none; }
 }
 
 .field-label { display: grid; gap: 5px; font-size: .8rem; font-weight: 800; }
@@ -335,4 +332,17 @@ body { overflow-wrap: break-word; }
 }
 @media (max-width: 365px) {
   .performance-fields, .community-fields { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Skip layout/paint of below-the-fold sections until near the viewport; "auto" remembers real size after first render. */
+#work, #written-word, #community, #collaborate { content-visibility: auto; }
+#work { contain-intrinsic-size: auto 63vw; }
+#written-word { contain-intrinsic-size: auto 40vw; }
+#community { contain-intrinsic-size: auto 56vw; }
+#collaborate { contain-intrinsic-size: auto 46vw; }
+@media (max-width: 700px) {
+  #work { contain-intrinsic-size: auto 880px; }
+  #written-word { contain-intrinsic-size: auto 820px; }
+  #community { contain-intrinsic-size: auto 670px; }
+  #collaborate { contain-intrinsic-size: auto 1000px; }
 }

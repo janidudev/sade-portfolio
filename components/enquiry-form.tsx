@@ -12,10 +12,11 @@ function CategorySelect({ labelId }: { labelId: string }) {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!open) return;
     const close = (e: MouseEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
     document.addEventListener('mousedown', close);
     return () => document.removeEventListener('mousedown', close);
-  }, []);
+  }, [open]);
 
   const choose = (i: number) => { setValue(categories[i]); setActive(i); setOpen(false); };
 
