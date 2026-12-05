@@ -239,7 +239,7 @@ body { overflow-wrap: break-word; }
   .landing h1 { font-size: clamp(2.85rem, 9.25vw, 5.7rem); }
   .landing .chapter-label { margin-bottom: 12px; }
   .hero-portrait, .about-portrait, .performance-portrait { aspect-ratio: auto; align-items: start; }
-  .hero-portrait { min-height: clamp(725px, 203vw, 1430px); background: #fbdfca; }
+  .hero-portrait { min-height: clamp(800px, 225vw, 1500px); background: #fbdfca; }
   .portrait-inner { padding-top: clamp(27px, 8vw, 58px); }
   .hero-portrait .section-art img, .about-portrait .section-art img, .performance-portrait .section-art img {
     position: absolute; inset: auto 0 0; height: auto; mask-image: linear-gradient(transparent, #000 9%);
@@ -250,9 +250,9 @@ body { overflow-wrap: break-word; }
   .hero-editorial > p:not(.chapter-label), .portrait-copy > p:not(.chapter-label), .community-copy > p:not(.chapter-label) { font-size: clamp(.83rem, 2.8vw, 1rem); line-height: 1.5; max-width: 38ch; }
   .landing-actions { margin-top: 14px; }
   .pill { min-height: 44px; padding-inline: 13px; font-size: .74rem; }
-  .about-portrait { min-height: clamp(765px, 215vw, 1470px); background: #fae6d4; }
+  .about-portrait { min-height: clamp(930px, 262vw, 1600px); background: #fae6d4; }
   .about-portrait .portrait-copy .pill { margin-top: 11px; }
-  .performance-portrait { min-height: clamp(780px, 218vw, 1470px); background: #faf6f3; }
+  .performance-portrait { min-height: clamp(860px, 240vw, 1500px); background: #faf6f3; }
   .performance-portrait h2 { max-width: none; }
   .performance-portrait .portrait-copy { width: min(90%, 440px); }
   .performance-fields { margin-top: 9px; gap: 4px 10px; max-width: 302px; font-size: .74rem; }
@@ -323,3 +323,16 @@ body { overflow-wrap: break-word; }
 .cselect-list li[data-active="true"] { background: #f6e1d3; padding-left: 18px; }
 .cselect-list li[aria-selected="true"] { font-weight: 800; color: #6e2019; }
 .cselect-num { font: italic 600 .95rem/1 var(--display); color: var(--burgundy); min-width: 1.6em; }
+
+/* Mobile alignment fixes */
+.performance-fields li, .community-fields li { display: flex; align-items: flex-start; gap: 8px; }
+.performance-fields li::before, .community-fields li::before { flex: none; margin: .5em 0 0 0; vertical-align: baseline; }
+@media (max-width: 600px) {
+  .enquiry-fields { grid-template-columns: minmax(0, 1fr); }
+  .performance-fields { max-width: none; }
+  .pill { max-width: 100%; }
+  .landing-actions { gap: 10px; }
+}
+@media (max-width: 365px) {
+  .performance-fields, .community-fields { grid-template-columns: minmax(0, 1fr); }
+}
