@@ -1,27 +1,19 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-test('requires credentials, discourages indexing and has no enquiry endpoint', async ({ request }) => {
-  const unauthorised = await request.get('/');
-  expect(unauthorised.status()).toBe(401);
-  expect(unauthorised.headers()['www-authenticate']).toContain('Basic');
-  expect(unauthorised.headers()['x-robots-tag']).toContain('noindex');
-
-  const headers = { Authorization: 'Basic ' + Buffer.from('preview-test:fixture-password').toString('base64') };
-  const home = await request.get('/', { headers });
+test('allows public access, discourages indexing and has no enquiry endpoint', async ({ request }) => {
+  const home = await request.get('/');
   expect(home.ok()).toBeTruthy();
-  expect(home.headers()['cache-control']).toContain('no-store');
   expect(home.headers()['x-robots-tag']).toContain('noindex');
-  const robots = await request.get('/robots.txt', { headers });
+  const robots = await request.get('/robots.txt');
   expect(await robots.text()).toContain('Disallow: /');
-  const missing = await request.get('/poetry/unpublished', { headers });
+  const missing = await request.get('/poetry/unpublished');
   expect(missing.status()).toBe(404);
   expect(await missing.text()).toContain('A missing page');
-  expect((await request.post('/api/enquiries', { headers })).status()).toBe(404);
+  expect((await request.post('/api/enquiries')).status()).toBe(404);
 });
 
-test.describe('authenticated preview', () => {
-  test.use({ httpCredentials: { username: 'preview-test', password: 'fixture-password' } });
+test.describe('public preview', () => {
 
   test('reflows the home, library, reading and enquiry pages', async ({ page, browserName }, testInfo) => {
     test.setTimeout(90_000);
@@ -160,7 +152,6 @@ test.describe('authenticated preview', () => {
     for (const [width, variant] of [[390, 'mobile'], [1440, 'desktop']] as const) {
       const page = await browser.newPage({
         viewport: { width, height: 844 },
-        httpCredentials: { username: 'preview-test', password: 'fixture-password' },
       });
       const imageRequests: string[] = [];
       page.on('request', (request) => {

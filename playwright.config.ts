@@ -9,10 +9,6 @@ export default defineConfig({
     command: 'pnpm start --port 4173',
     url: 'http://localhost:4173',
     timeout: 30_000,
-    env: {
-      PREVIEW_USERNAME: 'preview-test',
-      PREVIEW_PASSWORD: 'fixture-password',
-    },
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },

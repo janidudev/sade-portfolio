@@ -11,11 +11,11 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open `http://localhost:3000`. A loopback development session can run without credentials.
+Open `http://localhost:3000`.
 
 ## Preview release
 
-Set `PREVIEW_USERNAME` and `PREVIEW_PASSWORD` in the preview environment. Use this environment only over HTTPS when deployed. A production build served with `pnpm start` requires both credentials even on loopback. Keep credentials out of the repository and share them privately. Preview responses include noindex directives, and the robots file asks crawlers to stay out. The landing-page enquiry form validates sample data in the browser and has no submission endpoint. The standalone contact preview has disabled fields.
+Preview responses include noindex directives, and the robots file asks crawlers to stay out. The landing-page enquiry form validates sample data in the browser and has no submission endpoint. The standalone contact preview has disabled fields.
 
 Use a separate preview project and deployment configuration for client review. `NEXT_PUBLIC_SITE_URL` is reserved for the approved production canonical URL. To roll back a preview deployment, redeploy its last verified revision with the same preview settings and rerun the access checks.
 
@@ -36,4 +36,4 @@ pnpm exec playwright install
 pnpm test:e2e
 ```
 
-The browser suite starts the production build with fixture credentials. It checks the access gate, indexing directives, reading layout, anchor navigation, the gallery and enquiry interactions, ten viewport widths and automated accessibility. See the [asset manifest](ASSET-MANIFEST.md) for media sources and WebP sizes.
+The browser suite starts the production build. It checks public access, indexing directives, reading layout, anchor navigation, the gallery and enquiry interactions, ten viewport widths and automated accessibility. See the [asset manifest](ASSET-MANIFEST.md) for media sources and WebP sizes.
