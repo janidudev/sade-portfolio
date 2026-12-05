@@ -1,8 +1,6 @@
-﻿import type { Metadata } from 'next';
-import '@fontsource-variable/cormorant-garamond/wght.css';
-import '@fontsource-variable/cormorant-garamond/wght-italic.css';
-import '@fontsource-variable/manrope/wght.css';
-import '@fontsource-variable/lora/wght.css';
+import type { Metadata } from 'next';
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/inter/wght-italic.css';
 import { SiteHeader } from '../components/site-header';
 import { SiteFooter } from '../components/site-footer';
 import { siteName } from '../lib/site';

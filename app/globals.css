@@ -9,9 +9,9 @@
   --ink: #242220;
   --muted: #60574f;
   --rule: #c9bbaa;
-  --display: "Cormorant Garamond Variable", Georgia, serif;
-  --ui: "DM Sans Variable", system-ui, sans-serif;
-  --poetry: "Lora Variable", Georgia, serif;
+  --display: "Inter Variable", system-ui, sans-serif;
+  --ui: "Inter Variable", system-ui, sans-serif;
+  --poetry: "Inter Variable", system-ui, sans-serif;
   --gutter: clamp(16px, 5vw, 64px);
 }
 @theme inline {
