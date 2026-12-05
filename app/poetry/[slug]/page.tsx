@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Arrow, Mark } from '../../../components/editorial';
 import { poemStanzas, previewPoems } from '../../../lib/content';
+import { poetrySampleNote } from '../../../lib/landing';
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -32,7 +33,7 @@ export default async function ReadingPage({ params }: Props) {
         <header className="page-intro reading-head">
           <p className="eyebrow"><Mark /> {poem.category}</p>
           <h1>{poem.title}</h1>
-          <p className="intro-copy">Placeholder text for layout review.</p>
+          {poem.slug === 'reading-sample' && <p className="intro-copy">{poetrySampleNote}</p>}
         </header>
         <div className="verse">
           {poemStanzas(poem.body).map((stanza, index) => <p key={index}>{stanza}</p>)}

@@ -17,15 +17,15 @@ function collectionFixture(t: TestContext) {
   };
 }
 
-test('loads preview content with the exact stanza text and indentation', () => {
+test('loads the featured preview with both stanzas and their line breaks', () => {
   const poems = previewPoems();
   assert.equal(poems.length, 1);
   assert.equal(poems[0].slug, 'reading-sample');
   const stanzas = poemStanzas(poems[0].body);
-  assert.equal(stanzas.length, 3);
-  assert.equal(stanzas[0].split('\n').length, 3);
-  assert.match(stanzas[1], /\n {4}\[An indented line/);
-  assert.equal(stanzas[2], '[Closing line]');
+  assert.equal(poems[0].title, 'Where We Belong');
+  assert.deepEqual(stanzas.map((stanza) => stanza.split('\n').length), [4, 4]);
+  assert.match(stanzas[0], /\nOf who we are and where we've been\.$/);
+  assert.match(stanzas[1], /^For home is more than walls and doors,\n/);
 });
 
 test('sorts dates descending with a deterministic slug fallback and defaults to draft', (t) => {

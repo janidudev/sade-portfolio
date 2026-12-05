@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Arrow, PageIntro } from '../../components/editorial';
 import { previewPoems } from '../../lib/content';
+import { poetrySampleNote } from '../../lib/landing';
 
 export const metadata: Metadata = { title: 'Poetry', description: 'Browse the reading sample in the Words by Sade design preview.' };
 
@@ -10,10 +11,10 @@ export default function Poetry() {
   return (
     <div className="shell inside-page">
       <PageIntro label="The library" title="Poetry">
-        <p>Explore the sample reading page while Folasade’s poetry awaits approval.</p>
+        <p>{poetrySampleNote}</p>
       </PageIntro>
       <section aria-labelledby="entries-title" className="library">
-        <h2 id="entries-title" className="eyebrow">Preview entries · {poems.length}</h2>
+        <h2 id="entries-title" className="eyebrow">Preview entries</h2>
         {poems.length ? (
           <ul className="library-list">
             {poems.map((poem) => (

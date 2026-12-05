@@ -1,9 +1,11 @@
 ﻿'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useRef, useState } from 'react';
 import { nav } from '../lib/site';
+import logo from '../public/images/logo.webp';
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -25,7 +27,7 @@ export function SiteHeader() {
     }}>
       <div className="masthead-inner shell">
         <Link href="/#home" className="wordmark" onClick={() => closeMenu(false)}>
-          <span>Words by <i>Sade</i></span>
+          <Image src={logo} alt="Words by Sade" loading="eager" unoptimized />
         </Link>
         <button ref={toggle} type="button" className="menu-toggle"
           aria-expanded={isOpen} aria-controls="main-nav" aria-label={isOpen ? 'Close menu' : 'Menu'}

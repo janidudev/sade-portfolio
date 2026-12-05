@@ -49,7 +49,7 @@ export default function GalleryLightbox({ photos, initialIndex, onClose }: {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`/images/gallery/${photo.name}.webp`} alt={photo.alt} />
           <figcaption aria-live="polite">
-            {photo.alt} · <a href={photo.source} rel="noreferrer">Photo by {photo.credit}</a>
+            {photo.alt}
           </figcaption>
         </figure>
         {photos.length > 1 && <div className="lightbox-controls">

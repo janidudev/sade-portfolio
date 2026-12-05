@@ -38,7 +38,6 @@ function CategorySelect({ labelId }: { labelId: string }) {
         <ul className="cselect-list" role="listbox">
           {categories.map((c, i) => (
             <li key={c} role="option" aria-selected={c === value} data-active={i === active} onMouseEnter={() => setActive(i)} onClick={() => choose(i)}>
-              <span className="cselect-num">{String(i + 1).padStart(2, '0')}</span>
               <span>{c}</span>
               {c === value && <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>}
             </li>
