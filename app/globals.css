@@ -23,7 +23,14 @@
   --font-serif: var(--display);
   --font-sans: var(--ui);
 }
-html { background: var(--ivory); }
+html { background: var(--ivory); scrollbar-width: thin; scrollbar-color: var(--burgundy) #f3e5da; }
+html::-webkit-scrollbar { width: 10px; height: 10px; }
+html::-webkit-scrollbar-track { background: #f3e5da; }
+html::-webkit-scrollbar-thumb { background: var(--burgundy); border: 2px solid #f3e5da; border-radius: 999px; }
+html::-webkit-scrollbar-thumb:hover { background: #551d30; }
+@media (max-width: 700px) {
+  html::-webkit-scrollbar { width: 6px; height: 6px; }
+}
 body { margin: 0; color: var(--ink); font: 400 1rem/1.65 var(--ui); min-height: 100svh; display: flex; flex-direction: column; }
 main { flex: 1; }
 main:focus { outline: none; }

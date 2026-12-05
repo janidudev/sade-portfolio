@@ -250,6 +250,8 @@ html { scroll-behavior: smooth; }
     position: absolute; inset: auto 0 0; height: auto; mask-image: linear-gradient(transparent, #000 9%);
   }
   .hero-editorial, .portrait-copy { width: min(92%, 460px); }
+  .hero-editorial h1 { font-size: clamp(1.9rem, 9.4vw, 2.45rem); }
+  .hero-portrait .section-art img { transform: translateY(-42px); }
   .hero-editorial > p:not(.chapter-label), .portrait-copy > p:not(.chapter-label) { margin-top: 10px; }
   .hero-editorial > p:not(.chapter-label), .portrait-copy > p:not(.chapter-label), .community-copy > p:not(.chapter-label) { font-size: clamp(.83rem, 2.8vw, 1rem); line-height: 1.5; max-width: 38ch; }
   .landing-actions { margin-top: 14px; }
