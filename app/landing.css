@@ -243,15 +243,15 @@ html { scroll-behavior: smooth; }
   .landing { --panel-title: clamp(2.45rem, 10.5vw, 5.5rem); }
   .landing h1 { font-size: min(clamp(2.35rem, 11vw, 5.7rem), 15cqi); }
   .landing .chapter-label { margin-bottom: 12px; }
-  .hero-portrait, .about-portrait, .performance-portrait { align-items: start; }
-  .hero-portrait { min-height: clamp(800px, 225vw, 1500px); background: #fbdfca; }
+  .hero-portrait, .about-portrait, .performance-portrait { align-items: start; overflow: hidden; }
+  .hero-portrait { min-height: clamp(675px, calc(315px + 115vw), 1120px); background: #fbdfca; }
   .portrait-inner { padding-top: clamp(27px, 8vw, 58px); }
+  .hero-portrait .portrait-inner { padding-top: clamp(18px, 5vw, 36px); }
   .hero-portrait .section-art img, .about-portrait .section-art img, .performance-portrait .section-art img {
     position: absolute; inset: auto 0 0; height: auto; mask-image: linear-gradient(transparent, #000 9%);
   }
   .hero-editorial, .portrait-copy { width: min(92%, 460px); }
   .hero-editorial h1 { font-size: clamp(1.9rem, 9.4vw, 2.45rem); }
-  .hero-portrait .section-art img { transform: translateY(-42px); }
   .hero-editorial > p:not(.chapter-label), .portrait-copy > p:not(.chapter-label) { margin-top: 10px; }
   .hero-editorial > p:not(.chapter-label), .portrait-copy > p:not(.chapter-label), .community-copy > p:not(.chapter-label) { font-size: clamp(.83rem, 2.8vw, 1rem); line-height: 1.5; max-width: 38ch; }
   .landing-actions { margin-top: 14px; }
